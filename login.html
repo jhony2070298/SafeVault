@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- login.html — SafeVault: inicio de sesión (Actividad 2) -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>SafeVault - Iniciar sesión</title>
+</head>
+<body>
+<!--
+    POST /login -> SafeVault.Auth.AuthService.Login
+    - Siempre por HTTPS; la contraseña nunca va en la URL (method="post").
+    - Ante cualquier fallo el servidor responde el mismo mensaje genérico.
+    - Tras 5 intentos fallidos la cuenta se bloquea 15 minutos.
+-->
+<form action="/login" method="post">
+    <input type="hidden" name="__RequestVerificationToken" value="{{csrf_token}}">
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username"
+           required minlength="3" maxlength="50" autocomplete="username">
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password"
+           required maxlength="64" autocomplete="current-password">
+
+    <button type="submit">Log in</button>
+</form>
+</body>
+</html>

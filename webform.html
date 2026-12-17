@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- webform.html — SafeVault: formulario de registro endurecido -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- CSP: sólo recursos propios, sin scripts en línea ni eval (mitiga XSS) -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>SafeVault - Registro</title>
+</head>
+<body>
+<!--
+    La validación del lado del cliente sólo mejora la experiencia de usuario:
+    un atacante puede saltársela. La validación real se hace en el servidor
+    (SafeVault.Security.InputValidator) antes de tocar la base de datos.
+-->
+<form action="/submit" method="post" autocomplete="off">
+    <!-- Token anti-CSRF generado por el servidor para cada sesión -->
+    <input type="hidden" name="__RequestVerificationToken" value="{{csrf_token}}">
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username"
+           required minlength="3" maxlength="50"
+           pattern="[A-Za-z0-9_.\-]{3,50}"
+           title="3 a 50 caracteres: letras, números, punto, guion o guion bajo">
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email"
+           required maxlength="100">
+
+    <!-- Actividad 2: la contraseña sólo viaja por HTTPS y se guarda como hash bcrypt -->
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password"
+           required minlength="12" maxlength="64" autocomplete="new-password"
+           title="12 a 64 caracteres con mayúscula, minúscula, número y símbolo">
+
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>
